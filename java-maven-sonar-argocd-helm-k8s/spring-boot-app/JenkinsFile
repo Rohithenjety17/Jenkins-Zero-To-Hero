@@ -29,6 +29,15 @@ pipeline {
         }
       }
     }
+stage('Check Docker Version') {
+    steps {
+        sh '''
+            echo "Checking Docker inside Jenkins agent..."
+            docker --version
+            docker version
+        '''
+    }
+}
     stage('Build and Push Docker Image') {
       environment {
         DOCKER_IMAGE = "rohithenjety17/ultimate-cicd:${BUILD_NUMBER}"
